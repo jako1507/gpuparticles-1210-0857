@@ -1,0 +1,64 @@
+name: Android APK (NDK + CMake)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Kodni olish
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: NDK 26.3 + CMake 3.22.1 + platform 34
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264" "cmake;3.22.1"
+
+      - name: Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Debug APK yig'ish (Kotlin + Java + JNI/NDK/CMake)
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: APK ni tayyorlash
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk out/GpuParticles-debug.apk
+          ls -lh out
+
+      - name: APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GpuParticles-debug-apk
+          path: out/GpuParticles-debug.apk
+          if-no-files-found: error
+
+      - name: Gradle wrapper generatsiya (binar jar lokal ishlatish uchun)
+        run: gradle --no-daemon wrapper --gradle-version 8.7 --distribution-type bin
+
+      - name: Wrapper artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-wrapper
+          path: |
+            gradlew
+            gradlew.bat
+            gradle/wrapper/
+          if-no-files-found: warn

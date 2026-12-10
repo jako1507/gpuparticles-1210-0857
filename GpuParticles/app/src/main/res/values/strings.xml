@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GPU Particles</string>
+    <string name="btn_panel">SOZLASH</string>
+    <string name="btn_pause">PAUZA</string>
+    <string name="btn_resume">DAVOM</string>
+    <string name="btn_reset">RESET</string>
+    <string name="controls_title">Boshqaruv paneli</string>
+    <string name="sw_gravity">Gravitatsiya</string>
+    <string name="sw_cubes">3D kublar</string>
+    <string name="sw_collision">Kub to‘qnashuvi</string>
+    <string name="sw_adaptive">Adaptiv sifat</string>
+    <string name="sw_high_hz">Yuqori Hz (120)</string>
+    <string name="hint">Bir barmoq — tortadi va girdob hosil qiladi. Ikkinchi barmoq — itaradi. Kublar barmoqdan qochadi va o‘z orbitasiga qaytadi.</string>
+    <string name="es3_error">Bu qurilma OpenGL ES 3.0 ni qo‘llab-quvvatlamaydi. Dvigatel ishga tushirilmadi.</string>
+    <string name="screen_fmt">Ekran: %1$d×%2$d px · %3$.2fx · %4$.0f Hz (max %5$.0f)</string>
+    <string name="touch_fmt">Tegish: %1$d barmoq · %2$d, %3$d</string>
+    <string name="touch_idle">Tegish: yo‘q</string>
+    <string name="force_fmt">Barmoq kuchi: %1$.1fx</string>
+    <string name="count_fmt">Zarrachalar: %1$d</string>
+</resources>

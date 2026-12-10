@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#05070C</color>
+    <color name="panel">#E6121821</color>
+    <color name="hud">#CC0B1017</color>
+    <color name="stroke">#33FFFFFF</color>
+    <color name="accent">#38BDF8</color>
+    <color name="accent2">#A78BFA</color>
+    <color name="textPrimary">#E6EDF3</color>
+    <color name="textDim">#8B98A5</color>
+    <color name="good">#4ADE80</color>
+    <color name="warn">#FBBF24</color>
+    <color name="bad">#F87171</color>
+    <color name="btnBg">#1F2937</color>
+</resources>
